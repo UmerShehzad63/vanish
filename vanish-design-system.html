@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANISH — Design System Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --brand: #0D0D1A;
+    --surface: #12121F;
+    --card: #1A1A2E;
+    --elevated: #20203A;
+    --crimson: #E94560;
+    --crimson-dark: #C73652;
+    --amber: #F5A623;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --text-primary: #F0F0F5;
+    --text-secondary: #AAAACC;
+    --text-muted: #8888AA;
+    --text-faint: #55556A;
+    --border: rgba(255,255,255,0.08);
+    --border-bright: rgba(255,255,255,0.15);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #080810;
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 80% 60% at 20% 40%, rgba(233,69,96,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 80% at 80% 60%, rgba(100,60,180,0.1) 0%, transparent 60%),
+                linear-gradient(180deg, #0A0A14 0%, #0D0D1A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .cover-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    letter-spacing: 0.2em;
+    color: var(--crimson);
+    text-shadow: 0 0 120px rgba(233,69,96,0.5), 0 0 40px rgba(233,69,96,0.3);
+    line-height: 1;
+    position: relative;
+  }
+  .cover-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    font-style: italic;
+    letter-spacing: 0.05em;
+    margin-top: 12px;
+    position: relative;
+  }
+  .cover-label {
+    margin-top: 60px;
+    font-size: 13px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 24px;
+    border-radius: 40px;
+    position: relative;
+  }
+  .cover-title {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    position: relative;
+  }
+  .cover-meta {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-faint);
+    position: relative;
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--crimson);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 80px 0;
+  }
+
+  /* ── COLOR PALETTE ── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .swatch-color {
+    height: 80px;
+  }
+  .swatch-info {
+    background: var(--surface);
+    padding: 12px;
+  }
+  .swatch-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .swatch-hex {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .swatch-use {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 4px;
+  }
+
+  /* ── TYPE SCALE ── */
+  .type-scale {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 120px;
+    align-items: center;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    gap: 24px;
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .type-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: right;
+  }
+
+  /* ── SCREEN MOCKUPS ── */
+  .screen-section {
+    margin-bottom: 80px;
+  }
+  .screen-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(233,69,96,0.1);
+    border: 1px solid rgba(233,69,96,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--crimson);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .screen-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .screen-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+  .mockup-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+  }
+  .mockup-bar {
+    height: 36px;
+    background: #1A1A28;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; }
+  .dot-y { background: #FEBC2E; }
+  .dot-g { background: #28C840; }
+  .url-bar {
+    flex: 1;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0 16px;
+  }
+
+  /* ── NAME ENTRY MOCKUP ── */
+  .nameentry-bg {
+    min-height: 460px;
+    background: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(233,69,96,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 70% at 75% 65%, rgba(120,50,200,0.12) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 60% 20%, rgba(233,69,96,0.08) 0%, transparent 50%),
+                #0A0A14;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    gap: 0;
+  }
+  .ne-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    letter-spacing: 0.2em;
+    color: var(--crimson);
+    text-shadow: 0 0 80px rgba(233,69,96,0.5);
+    line-height: 1;
+  }
+  .ne-tag {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 8px;
+    margin-bottom: 36px;
+  }
+  .ne-card {
+    width: 380px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .ne-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .ne-input {
+    width: 100%;
+    height: 52px;
+    background: rgba(0,0,0,0.35);
+    border: 1.5px solid var(--crimson);
+    border-radius: 12px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.15), 0 0 20px rgba(233,69,96,0.08);
+    position: relative;
+  }
+  .ne-cursor {
+    width: 2px;
+    height: 18px;
+    background: var(--crimson);
+    display: inline-block;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .ne-btn {
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, #E94560, #C73652);
+    border-radius: 12px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.03em;
+    box-shadow: 0 8px 32px rgba(233,69,96,0.4), 0 2px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+  .ne-footer {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  /* ── FEED MOCKUP ── */
+  .feed-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 260px;
+    min-height: 580px;
+    background: #0D0D1A;
+  }
+  .feed-sidebar {
+    background: #0A0A14;
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+  }
+  .sidebar-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.15em;
+    color: var(--crimson);
+    padding: 0 20px 24px;
+    border-bottom: 1px solid var(--border);
+    text-shadow: 0 0 20px rgba(233,69,96,0.3);
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .nav-item.active {
+    color: var(--text-primary);
+    background: rgba(233,69,96,0.08);
+    border-right: 2px solid var(--crimson);
+  }
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.7;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .say-btn {
+    margin: 20px 16px 0;
+    height: 44px;
+    background: linear-gradient(135deg, #E94560, #C73652);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(233,69,96,0.3);
+  }
+  .feed-center {
+    padding: 0;
+    overflow: hidden;
+  }
+  .feed-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: #0D0D1A;
+    position: sticky;
+    top: 0;
+  }
+  .tab {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--crimson);
+  }
+  .post-card {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .post-card:hover { background: rgba(255,255,255,0.02); }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .post-author { font-weight: 700; color: var(--text-primary); }
+  .flair-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .flair-confession { background: rgba(233,69,96,0.15); color: #E94560; border: 1px solid rgba(233,69,96,0.25); }
+  .flair-relationship { background: rgba(155,89,182,0.15); color: #9B59B6; border: 1px solid rgba(155,89,182,0.25); }
+  .flair-work { background: rgba(52,152,219,0.15); color: #3498DB; border: 1px solid rgba(52,152,219,0.25); }
+  .flair-random { background: rgba(255,255,255,0.06); color: #8888AA; border: 1px solid rgba(255,255,255,0.1); }
+  .location-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+  .hashtags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .hashtag {
+    font-size: 12px;
+    color: var(--crimson);
+    background: rgba(233,69,96,0.08);
+    border: 1px solid rgba(233,69,96,0.15);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-weight: 500;
+  }
+  .post-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .post-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .vote-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .vote-btn.up.active { color: var(--success); }
+  .vote-btn.down { opacity: 0.6; }
+  .action-sep { flex: 1; }
+  .time-left { font-size: 12px; color: var(--text-faint); }
+  .time-left.dying { color: var(--amber); font-weight: 600; }
+  .flag-btn { font-size: 13px; opacity: 0.3; cursor: pointer; margin-left: auto; }
+  .feed-right {
+    background: #0A0A14;
+    border-left: 1px solid var(--border);
+    padding: 24px 20px;
+  }
+  .right-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .trend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .trend-tag { color: var(--crimson); font-weight: 500; }
+  .trend-count { font-size: 11px; color: var(--text-faint); }
+  .right-post-btn {
+    width: 100%;
+    height: 44px;
+    background: linear-gradient(135deg, #E94560, #C73652);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-top: 24px;
+    box-shadow: 0 6px 20px rgba(233,69,96,0.3);
+    cursor: pointer;
+  }
+  .right-note {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ── COMPOSE MOCKUP ── */
+  .compose-overlay {
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 580px;
+    padding: 40px;
+    position: relative;
+  }
+  .compose-blur-bg {
+    position: absolute;
+    inset: 0;
+    background: #0D0D1A;
+    opacity: 0.92;
+  }
+  .compose-modal {
+    width: 520px;
+    background: #0F0F1E;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    z-index: 1;
+  }
+  .modal-header {
+    height: 60px;
+    display: grid;
+    grid-template-columns: 60px 1fr 60px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 0 12px;
+  }
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .modal-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .post-submit-btn {
+    width: 80px;
+    height: 36px;
+    background: linear-gradient(135deg, #E94560, #C73652);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-left: auto;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(233,69,96,0.35);
+  }
+  .posting-as {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13px;
+    gap: 0;
+  }
+  .posting-label { color: var(--text-muted); }
+  .posting-name { font-weight: 700; color: var(--text-primary); margin: 0 8px; }
+  .change-link {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--crimson);
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(233,69,96,0.1);
+    cursor: pointer;
+  }
+  .modal-body { padding: 0 24px; }
+  .form-section { padding: 20px 0 0; }
+  .form-section + .form-section {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 4px;
+  }
+  .form-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .opt-badge {
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 2px 6px;
+    color: var(--text-faint);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+  .form-input {
+    width: 100%;
+    height: 48px;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 15px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+  }
+  .form-input.focused {
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 3px rgba(233,69,96,0.15);
+  }
+  .form-input.filled { border-color: rgba(255,255,255,0.2); }
+  .counter {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-faint);
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 6px;
+  }
+  .form-textarea {
+    width: 100%;
+    min-height: 90px;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    display: flex;
+    align-items: flex-start;
+  }
+  .flair-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 4px;
+  }
+  .flair-btn {
+    height: 44px;
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: rgba(233,69,96,0.07);
+    border-top: 1px solid rgba(233,69,96,0.2);
+    font-size: 13px;
+    color: var(--crimson);
+    font-weight: 500;
+  }
+
+  /* ── POST DETAIL MOCKUP ── */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 260px;
+    min-height: 580px;
+    background: #0D0D1A;
+  }
+  .detail-center {
+    padding: 24px;
+    overflow: hidden;
+  }
+  .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .back-btn {
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .countdown-header { font-size: 14px; color: var(--text-muted); }
+  .post-detail-card {
+    background: #12121F;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .detail-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin: 12px 0;
+  }
+  .detail-body {
+    font-size: 15px;
+    color: #CCCCDD;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .vote-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .vote-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .vote-pill.up { background: rgba(39,174,96,0.12); color: var(--success); border: 1px solid rgba(39,174,96,0.25); }
+  .vote-pill.down { background: rgba(255,255,255,0.04); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.08); }
+  .comments-section { }
+  .comments-header {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .comment-card {
+    background: rgba(255,255,255,0.02);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .comment-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .comment-author { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+  .comment-time { font-size: 12px; color: var(--text-faint); }
+  .comment-body { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  .comment-composer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    background: #0A0A14;
+    border-top: 1px solid var(--border);
+    margin: 20px -24px -24px;
+  }
+  .composer-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #E94560, #9B59B6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .composer-input {
+    flex: 1;
+    height: 40px;
+    background: rgba(255,255,255,0.05);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 0 16px;
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+  }
+  .composer-send {
+    height: 40px;
+    padding: 0 20px;
+    background: linear-gradient(135deg, #E94560, #C73652);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(233,69,96,0.3);
+  }
+
+  /* ── SPEC TABLES ── */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .spec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .spec-card-header {
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { color: var(--text-muted); }
+  .spec-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+
+  /* ── ANNOTATION ── */
+  .annotations {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .annotation {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+  }
+  .ann-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .ann-text { color: var(--text-secondary); line-height: 1.5; }
+  .ann-text strong { color: var(--text-primary); }
+
+  /* ── IMPL PROMPT ── */
+  .prompt-box {
+    background: #080810;
+    border: 1px solid rgba(233,69,96,0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .prompt-header {
+    background: rgba(233,69,96,0.08);
+    border-bottom: 1px solid rgba(233,69,96,0.15);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--crimson);
+  }
+  .prompt-body {
+    padding: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #AAAACC;
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .prompt-highlight { color: var(--crimson); }
+  .prompt-comment { color: #55556A; }
+
+  /* DYING SOON CARD */
+  .dying-card {
+    border-left: 3px solid var(--amber) !important;
+    background: rgba(245,166,35,0.04) !important;
+  }
+  .dying-countdown { color: var(--amber); font-weight: 700; font-size: 13px; }
+
+  /* PAGE BREAK */
+  @media print { .page-break { page-break-before: always; } }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+  footer span { font-family: 'Bebas Neue'; color: var(--crimson); font-size: 18px; letter-spacing: 0.15em; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">VANISH</div>
+  <div class="cover-sub">say it. 48 hours. gone.</div>
+  <div class="cover-label">DESIGN SYSTEM DOCUMENT</div>
+  <div class="cover-title">UI Reference & Implementation Guide</div>
+  <div class="cover-meta">Version 2.0 &nbsp;·&nbsp; March 2026 &nbsp;·&nbsp; Confidential</div>
+</div>
+
+<!-- SECTION 1: FOUNDATIONS -->
+<div class="page">
+  <div class="section-num">01 — FOUNDATIONS</div>
+  <div class="section-title">Color System</div>
+  <div class="section-desc">Every color in the app maps to a specific semantic role. Never use raw hex values directly in components — always reference the token. This ensures consistency and makes theme changes trivial.</div>
+
+  <div class="palette-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#0A0A14"></div><div class="swatch-info"><div class="swatch-name">Void</div><div class="swatch-hex">#0A0A14</div><div class="swatch-use">Page background</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#0F0F1E"></div><div class="swatch-info"><div class="swatch-name">Deep</div><div class="swatch-hex">#0F0F1E</div><div class="swatch-use">Modal background</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#12121F"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#12121F</div><div class="swatch-use">Cards, sidebars</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#1A1A2E"></div><div class="swatch-info"><div class="swatch-name">Elevated</div><div class="swatch-hex">#1A1A2E</div><div class="swatch-use">Hover states</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1)"></div><div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">rgba(255,255,255,0.08)</div><div class="swatch-use">Dividers, outlines</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E94560"></div><div class="swatch-info"><div class="swatch-name">Crimson</div><div class="swatch-hex">#E94560</div><div class="swatch-use">Primary accent, CTAs</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#C73652"></div><div class="swatch-info"><div class="swatch-name">Crimson Dark</div><div class="swatch-hex">#C73652</div><div class="swatch-use">Button gradients</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F5A623"></div><div class="swatch-info"><div class="swatch-name">Amber</div><div class="swatch-hex">#F5A623</div><div class="swatch-use">Dying Soon, countdowns</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#27AE60"></div><div class="swatch-info"><div class="swatch-name">Emerald</div><div class="swatch-hex">#27AE60</div><div class="swatch-use">Upvote active</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E74C3C"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#E74C3C</div><div class="swatch-use">Downvote, errors</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F0F0F5"></div><div class="swatch-info"><div class="swatch-name">Text Primary</div><div class="swatch-hex">#F0F0F5</div><div class="swatch-use">Headings, titles</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#AAAACC"></div><div class="swatch-info"><div class="swatch-name">Text Secondary</div><div class="swatch-hex">#AAAACC</div><div class="swatch-use">Body text, labels</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#8888AA"></div><div class="swatch-info"><div class="swatch-name">Text Muted</div><div class="swatch-hex">#8888AA</div><div class="swatch-use">Metadata, timestamps</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#55556A"></div><div class="swatch-info"><div class="swatch-name">Text Faint</div><div class="swatch-hex">#55556A</div><div class="swatch-use">Placeholders, counters</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:rgba(255,255,255,0.25)"></div><div class="swatch-info"><div class="swatch-name">Placeholder</div><div class="swatch-hex">rgba(255,255,255,0.25)</div><div class="swatch-use">Input placeholders</div></div></div>
+  </div>
+
+  <div class="section-num">01 — FOUNDATIONS</div>
+  <div class="section-title">Typography Scale</div>
+  <div class="section-desc">Two fonts only. Bebas Neue for identity/display elements. DM Sans for all UI. JetBrains Mono only for code-like content (hex values, counters).</div>
+
+  <div class="type-scale">
+    <div class="type-row">
+      <div class="type-label">--font-display</div>
+      <div style="font-family:'Bebas Neue';font-size:40px;letter-spacing:0.15em;color:#E94560">VANISH</div>
+      <div class="type-spec">Bebas Neue · 40px · 0.15em</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-hero</div>
+      <div style="font-size:28px;font-weight:700;color:#F0F0F5">The void is quiet.</div>
+      <div class="type-spec">DM Sans · 28px · 700</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-title</div>
+      <div style="font-size:22px;font-weight:700;color:#F0F0F5">I told her everything.</div>
+      <div class="type-spec">DM Sans · 22px · 700</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-post-title</div>
+      <div style="font-size:16px;font-weight:600;color:#F0F0F5">My manager takes credit for everything.</div>
+      <div class="type-spec">DM Sans · 16px · 600</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-body</div>
+      <div style="font-size:15px;color:#AAAACC;line-height:1.7">She just laughed. I can't stop replaying it.</div>
+      <div class="type-spec">DM Sans · 15px · 400 · 1.7</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-meta</div>
+      <div style="font-size:13px;color:#8888AA">Alice · 2h ago · NYC · CONFESSION</div>
+      <div class="type-spec">DM Sans · 13px · 400</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-label</div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#8888AA">TITLE (REQUIRED)</div>
+      <div class="type-spec">DM Sans · 11px · 700 · 0.1em</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">--text-micro</div>
+      <div style="font-family:'JetBrains Mono';font-size:12px;color:#55556A">0 / 150 &nbsp;&nbsp; 46h 12m</div>
+      <div class="type-spec">JetBrains Mono · 12px · 400</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SPACING -->
+  <div class="section-num">01 — FOUNDATIONS</div>
+  <div class="section-title">Spacing & Radius</div>
+
+  <div class="spec-grid">
+    <div class="spec-card">
+      <div class="spec-card-header">📐 Spacing Scale</div>
+      <div class="spec-row"><div class="spec-key">--space-2 (icon gap)</div><div class="spec-val">4px</div></div>
+      <div class="spec-row"><div class="spec-key">--space-4 (inline)</div><div class="spec-val">8px</div></div>
+      <div class="spec-row"><div class="spec-key">--space-6 (label → input</div><div class="spec-val">10px MINIMUM</div></div>
+      <div class="spec-row"><div class="spec-key">--space-8 (card padding)</div><div class="spec-val">16–24px</div></div>
+      <div class="spec-row"><div class="spec-key">--space-10 (section gap)</div><div class="spec-val">20–24px</div></div>
+      <div class="spec-row"><div class="spec-key">--space-16 (page section)</div><div class="spec-val">48–80px</div></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-card-header">⬛ Border Radius Scale</div>
+      <div class="spec-row"><div class="spec-key">--r-sm (tags, badges)</div><div class="spec-val">4–6px</div></div>
+      <div class="spec-row"><div class="spec-key">--r-md (buttons, inputs)</div><div class="spec-val">12px</div></div>
+      <div class="spec-row"><div class="spec-key">--r-lg (cards, modals)</div><div class="spec-val">16–20px</div></div>
+      <div class="spec-row"><div class="spec-key">--r-xl (page containers)</div><div class="spec-val">24px</div></div>
+      <div class="spec-row"><div class="spec-key">--r-pill (chips, vote btns)</div><div class="spec-val">999px</div></div>
+      <div class="spec-row"><div class="spec-key">--r-circle (close, avatar)</div><div class="spec-val">50%</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SECTION 2: SCREENS -->
+<div class="page">
+  <div class="section-num">02 — SCREENS</div>
+  <div class="section-title">Name Entry Screen</div>
+  <div class="section-desc">The first thing every user sees. Must feel immersive, dark, and confident. The card is a genuine glass container floating on a living gradient background. The button must be crimson — not grey, not dark navy.</div>
+
+  <div class="screen-section">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:3000</div>
+      </div>
+      <div class="nameentry-bg">
+        <div class="ne-logo">VANISH</div>
+        <div class="ne-tag">say it. 48 hours. gone.</div>
+        <div class="ne-card">
+          <div class="ne-label">What should we call you?</div>
+          <div class="ne-input" style="color:var(--text-primary)">Jordan<div class="ne-cursor"></div></div>
+          <div class="ne-btn">Enter the Void</div>
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:20px 0"></div>
+          <div style="font-size:11px;color:var(--text-faint);text-align:center;line-height:1.6">Your name exists for this session only.<br>Close the tab — it disappears.</div>
+        </div>
+        <div class="ne-footer">No account. No trace. No memory.</div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="annotation"><div class="ann-num">1</div><div class="ann-text"><strong>Background:</strong> Multi-layered radial gradient with crimson and purple blobs. Add a CSS animation that slowly drifts the blobs (20s ease-in-out infinite alternate). Never a flat solid color.</div></div>
+      <div class="annotation"><div class="ann-num">2</div><div class="ann-text"><strong>Logo:</strong> Bebas Neue, 72px desktop / 48px mobile, #E94560. text-shadow: 0 0 80px rgba(233,69,96,0.5). Letter-spacing 0.2em.</div></div>
+      <div class="annotation"><div class="ann-num">3</div><div class="ann-text"><strong>Glass card:</strong> background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)). border: 1px solid rgba(255,255,255,0.12). box-shadow: 0 32px 80px rgba(0,0,0,0.7). backdrop-filter: blur(20px).</div></div>
+      <div class="annotation"><div class="ann-num">4</div><div class="ann-text"><strong>Input focus state:</strong> border-color: #E94560. box-shadow: 0 0 0 4px rgba(233,69,96,0.15), 0 0 20px rgba(233,69,96,0.08). Transition 0.25s cubic-bezier(0.4, 0, 0.2, 1).</div></div>
+      <div class="annotation"><div class="ann-num">5</div><div class="ann-text"><strong>Button — ALWAYS crimson:</strong> background: linear-gradient(135deg, #E94560, #C73652). box-shadow: 0 8px 32px rgba(233,69,96,0.4). Hover: translateY(-2px) + stronger shadow. Disabled (empty input): background rgba(255,255,255,0.05), color rgba(255,255,255,0.2), no shadow.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-num">02 — SCREENS</div>
+  <div class="section-title">Main Feed — Desktop</div>
+  <div class="section-desc">Three-column grid. Left sidebar: nav. Center: posts. Right: trending. Posts show title only — like Reddit front page. Dense, scannable, no walls of text.</div>
+
+  <div class="screen-section">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:3000/feed</div>
+      </div>
+      <div class="feed-layout">
+        <!-- Left Sidebar -->
+        <div class="feed-sidebar">
+          <div class="sidebar-logo">VANISH</div>
+          <div style="padding-top:16px">
+            <div class="nav-item active"><div class="nav-icon">🏠</div>Home</div>
+            <div class="nav-item"><div class="nav-icon">⏳</div>Dying Soon</div>
+            <div class="nav-item"><div class="nav-icon">🔍</div>Search</div>
+          </div>
+          <div class="say-btn">＋ &nbsp;Say Something</div>
+        </div>
+
+        <!-- Center Feed -->
+        <div class="feed-center">
+          <div class="feed-tabs">
+            <div class="tab active">All</div>
+            <div class="tab">⏳ Dying Soon</div>
+          </div>
+
+          <!-- Post 1 -->
+          <div class="post-card">
+            <div class="post-meta">
+              <span class="post-author">Jordan</span>
+              <span class="flair-badge flair-relationship">Relationship</span>
+              <span class="location-pill">📍 NYC</span>
+              <span>· 2h ago</span>
+            </div>
+            <div class="hashtags"><span class="hashtag">#relationship</span><span class="hashtag">#love</span></div>
+            <div class="post-title">I told my best friend I love her and she just... laughed.</div>
+            <div class="post-actions">
+              <div class="vote-btn up active">↑ <strong>142</strong></div>
+              <div class="vote-btn down">↓ 8</div>
+              <div class="vote-btn">💬 23</div>
+              <div class="action-sep"></div>
+              <div class="time-left">45h 51m</div>
+              <div class="flag-btn">⚑</div>
+            </div>
+          </div>
+
+          <!-- Post 2 — Dying -->
+          <div class="post-card dying-card">
+            <div class="post-meta">
+              <span class="post-author">Sam</span>
+              <span class="flair-badge flair-confession">Confession</span>
+              <span>· 45h ago</span>
+            </div>
+            <div class="hashtags"><span class="hashtag">#confession</span><span class="hashtag">#mentalhealth</span></div>
+            <div class="post-title">I've been pretending to be happy for 3 years. The mask is exhausting.</div>
+            <div class="post-actions">
+              <div class="vote-btn up">↑ 312</div>
+              <div class="vote-btn down">↓ 1</div>
+              <div class="vote-btn">💬 47</div>
+              <div class="action-sep"></div>
+              <div class="time-left dying">02:14:33</div>
+              <div class="flag-btn">⚑</div>
+            </div>
+          </div>
+
+          <!-- Post 3 -->
+          <div class="post-card">
+            <div class="post-meta">
+              <span class="post-author">Alex</span>
+              <span class="flair-badge flair-work">Work</span>
+              <span class="location-pill">📍 Chicago</span>
+              <span>· 5h ago</span>
+            </div>
+            <div class="hashtags"><span class="hashtag">#work</span><span class="hashtag">#toxic</span></div>
+            <div class="post-title">My manager takes credit for all my work. Every. Single. Time.</div>
+            <div class="post-actions">
+              <div class="vote-btn up">↑ 90</div>
+              <div class="vote-btn down">↓ 3</div>
+              <div class="vote-btn">💬 8</div>
+              <div class="action-sep"></div>
+              <div class="time-left">42h 51m</div>
+              <div class="flag-btn">⚑</div>
+            </div>
+          </div>
+
+          <!-- Post 4 -->
+          <div class="post-card">
+            <div class="post-meta">
+              <span class="post-author">Riley</span>
+              <span class="flair-badge flair-random">Random</span>
+              <span>· 12h ago</span>
+            </div>
+            <div class="hashtags"><span class="hashtag">#nostalgia</span></div>
+            <div class="post-title">Found my grandfather's love letters from 1952. He wrote every single day for a year.</div>
+            <div class="post-actions">
+              <div class="vote-btn up">↑ 445</div>
+              <div class="vote-btn down">↓ 2</div>
+              <div class="vote-btn">💬 46</div>
+              <div class="action-sep"></div>
+              <div class="time-left">35h 51m</div>
+              <div class="flag-btn">⚑</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="feed-right">
+          <div class="right-section-title">Trending Tags</div>
+          <div class="trend-item"><span class="trend-tag">#confession</span><span class="trend-count">142 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#relationship</span><span class="trend-count">89 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#work</span><span class="trend-count">67 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#mentalhealth</span><span class="trend-count">54 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#nyc</span><span class="trend-count">38 posts</span></div>
+          <div class="right-post-btn">＋ Post Something</div>
+          <div class="right-note">Everything vanishes in 48 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="annotation"><div class="ann-num">1</div><div class="ann-text"><strong>Grid:</strong> CSS Grid with grid-template-columns: 220px 1fr 260px on desktop (&gt;1024px). On mobile (&lt;768px): single column, bottom tab bar, no sidebars.</div></div>
+      <div class="annotation"><div class="ann-num">2</div><div class="ann-text"><strong>Post cards:</strong> Title only — NO body text preview. Just author, flair, hashtags, title, vote counts. Dense and scannable like Reddit.</div></div>
+      <div class="annotation"><div class="ann-num">3</div><div class="ann-text"><strong>Dying Soon card:</strong> 3px amber (#F5A623) left border, rgba(245,166,35,0.04) background tint. Countdown in amber, bold, HH:MM:SS format.</div></div>
+      <div class="annotation"><div class="ann-num">4</div><div class="ann-text"><strong>Flair badges:</strong> Each flair type has its own color scheme. Confession=crimson, Relationship=purple, Work=blue, Mental Health=teal, Random=grey. All use rgba background tints with matching border.</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-num">02 — SCREENS</div>
+  <div class="section-title">Compose Modal</div>
+  <div class="section-desc">Centered overlay modal on desktop. Bottom sheet on mobile. Blurred backdrop. Rich dark background. Every button properly sized and styled.</div>
+
+  <div class="screen-section">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:3000/feed — compose open</div>
+      </div>
+      <div class="compose-overlay">
+        <div class="compose-blur-bg"></div>
+        <div class="compose-modal">
+          <!-- Header -->
+          <div class="modal-header">
+            <div class="close-btn">✕</div>
+            <div class="modal-title">New Post</div>
+            <div class="post-submit-btn">Post</div>
+          </div>
+
+          <!-- Posting As -->
+          <div class="posting-as">
+            <span class="posting-label">Posting as</span>
+            <span class="posting-name">Jordan</span>
+            <span class="change-link">Change</span>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body">
+            <div class="form-section">
+              <div class="form-label">Title <span style="color:#E94560;font-size:10px">*required</span></div>
+              <div class="form-input filled" style="color:#F0F0F5">I told my best friend I love her</div>
+              <div class="counter">33 / 150</div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-label">Details <span class="opt-badge">optional</span></div>
+              <div class="form-textarea" style="color:#8888AA">Add more context...</div>
+              <div class="counter">0 / 500</div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-label">Hashtags <span class="opt-badge">optional</span></div>
+              <div class="form-input" style="display:flex;align-items:center;gap:6px;height:auto;min-height:48px;flex-wrap:wrap;padding:8px 12px">
+                <span style="background:rgba(233,69,96,0.15);border:1px solid rgba(233,69,96,0.3);border-radius:20px;padding:3px 10px;font-size:12px;color:#E94560">relationship ×</span>
+                <span style="background:rgba(233,69,96,0.15);border:1px solid rgba(233,69,96,0.3);border-radius:20px;padding:3px 10px;font-size:12px;color:#E94560">love ×</span>
+                <span style="color:#55556A;font-size:13px">type + space...</span>
+              </div>
+            </div>
+
+            <div class="flair-row">
+              <div class="flair-btn">🏷 &nbsp;Relationship</div>
+              <div class="flair-btn">📍 &nbsp;New York City</div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <span>⏳</span>
+            <span>Your post vanishes in exactly 48 hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="annotation"><div class="ann-num">1</div><div class="ann-text"><strong>Close button (✕):</strong> 36×36px circle. background: rgba(255,255,255,0.06). border: 1px solid rgba(255,255,255,0.08). Hover: background rgba(255,255,255,0.12), color #F0F0F5. Transition 0.15s. NEVER a plain text character with no container.</div></div>
+      <div class="annotation"><div class="ann-num">2</div><div class="ann-text"><strong>Header grid:</strong> grid-template-columns: 60px 1fr 60px — ensures "New Post" is always perfectly centered regardless of button widths.</div></div>
+      <div class="annotation"><div class="ann-num">3</div><div class="ann-text"><strong>Post button:</strong> min-width 80px. background: linear-gradient(135deg, #E94560, #C73652). box-shadow: 0 4px 16px rgba(233,69,96,0.35). Disabled: background rgba(255,255,255,0.08), color rgba(255,255,255,0.25), no shadow.</div></div>
+      <div class="annotation"><div class="ann-num">4</div><div class="ann-text"><strong>Posting as row:</strong> "Posting as" (muted) + [name in bold white with 8px margin on both sides] + "Change" link pushed to right with margin-left:auto. Never cramped together.</div></div>
+      <div class="annotation"><div class="ann-num">5</div><div class="ann-text"><strong>Form labels:</strong> Always 11px, uppercase, letter-spacing 0.1em, color #8888AA. Always 10px gap (margin-bottom) before the input below. Non-negotiable.</div></div>
+      <div class="annotation"><div class="ann-num">6</div><div class="ann-text"><strong>Inputs:</strong> background: rgba(255,255,255,0.05). border: 1.5px solid rgba(255,255,255,0.1). border-radius: 12px. Focus: border-color #E94560, box-shadow: 0 0 0 3px rgba(233,69,96,0.15).</div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-num">02 — SCREENS</div>
+  <div class="section-title">Post Detail Page</div>
+  <div class="section-desc">Same three-column grid as feed. Full post title + body in center. Comments below. Sticky composer at bottom of center column.</div>
+
+  <div class="screen-section">
+    <div class="mockup-frame">
+      <div class="mockup-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="url-bar">localhost:3000/post/abc123</div>
+      </div>
+      <div class="detail-layout">
+        <div class="feed-sidebar">
+          <div class="sidebar-logo">VANISH</div>
+          <div style="padding-top:16px">
+            <div class="nav-item active"><div class="nav-icon">🏠</div>Home</div>
+            <div class="nav-item"><div class="nav-icon">⏳</div>Dying Soon</div>
+            <div class="nav-item"><div class="nav-icon">🔍</div>Search</div>
+          </div>
+          <div class="say-btn">＋ &nbsp;Say Something</div>
+        </div>
+
+        <div class="detail-center">
+          <div class="detail-header">
+            <div class="back-btn">← Back</div>
+            <div class="countdown-header" style="color:#8888AA">45h 51m remaining</div>
+          </div>
+
+          <div class="post-detail-card">
+            <div class="post-meta">
+              <span class="post-author">Jordan</span>
+              <span class="flair-badge flair-relationship">Relationship</span>
+              <span class="location-pill">📍 NYC</span>
+              <span style="font-size:12px;color:#55556A">· 2h ago</span>
+            </div>
+            <div class="hashtags" style="margin-top:8px"><span class="hashtag">#relationship</span><span class="hashtag">#love</span></div>
+            <div class="detail-title">I told my best friend I love her and she just... laughed.</div>
+            <div class="detail-body">She's been my closest friend for 6 years. I thought I saw something there. Maybe I was wrong. Maybe the laugh was nerves. I don't know what to do now.</div>
+            <div class="vote-row">
+              <div class="vote-pill up">↑ &nbsp;142</div>
+              <div class="vote-pill down">↓ &nbsp;8</div>
+              <div style="margin-left:auto;font-size:13px;color:#55556A">⚑ Flag</div>
+            </div>
+          </div>
+
+          <div class="comments-section">
+            <div class="comments-header">Comments (3)</div>
+            <div class="comment-card">
+              <div class="comment-meta"><span class="comment-author">Morgan</span><span class="comment-time">1h ago · ↑ 42</span></div>
+              <div class="comment-body">That laugh was probably nervous energy. She might feel the same way.</div>
+            </div>
+            <div class="comment-card">
+              <div class="comment-meta"><span class="comment-author">Casey</span><span class="comment-time">45m ago · ↑ 18</span></div>
+              <div class="comment-body">Tell her properly. You'll regret it if you don't.</div>
+            </div>
+          </div>
+
+          <div class="comment-composer">
+            <div class="composer-avatar">J</div>
+            <div class="composer-input">Write a comment...</div>
+            <div class="composer-send">Send</div>
+          </div>
+        </div>
+
+        <div class="feed-right">
+          <div class="right-section-title">Trending Tags</div>
+          <div class="trend-item"><span class="trend-tag">#confession</span><span class="trend-count">142 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#relationship</span><span class="trend-count">89 posts</span></div>
+          <div class="trend-item"><span class="trend-tag">#work</span><span class="trend-count">67 posts</span></div>
+          <div class="right-post-btn">＋ Post Something</div>
+          <div class="right-note">Everything vanishes in 48 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <div class="annotation"><div class="ann-num">1</div><div class="ann-text"><strong>SAME grid as feed:</strong> The post detail page must use the identical 3-column layout wrapper. Do not create a different layout. Import the same Layout component.</div></div>
+      <div class="annotation"><div class="ann-num">2</div><div class="ann-text"><strong>Post card:</strong> background #12121F, border 1px solid rgba(255,255,255,0.08), border-radius 16px, padding 24px. Title at 22px bold. Body at 15px #CCCCDD, line-height 1.7.</div></div>
+      <div class="annotation"><div class="ann-num">3</div><div class="ann-text"><strong>Comment composer:</strong> Sticky to bottom of center column. Avatar circle with gradient bg. Input with border-radius 20px (pill shape). Send button is crimson pill.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: COMPONENTS -->
+<div class="page">
+  <div class="section-num">03 — COMPONENTS</div>
+  <div class="section-title">Button States</div>
+  <div class="section-desc">Every button must have all four states implemented. Missing hover or disabled states is a design defect, not an oversight.</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:48px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center">
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Default</div>
+        <div style="height:48px;background:linear-gradient(135deg,#E94560,#C73652);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;box-shadow:0 8px 24px rgba(233,69,96,0.35)">Enter the Void</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Hover</div>
+        <div style="height:48px;background:linear-gradient(135deg,#F05070,#E94560);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;box-shadow:0 12px 32px rgba(233,69,96,0.5);transform:translateY(-2px)">Enter the Void</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Active/Press</div>
+        <div style="height:48px;background:linear-gradient(135deg,#C73652,#A52A42);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:white;box-shadow:0 4px 12px rgba(233,69,96,0.2);transform:scale(0.99)">Enter the Void</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Disabled</div>
+        <div style="height:48px;background:rgba(255,255,255,0.05);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:rgba(255,255,255,0.2);cursor:not-allowed">Enter the Void</div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--border);margin-top:32px;padding-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center">
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">X Button Default</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:16px;color:#8888AA;margin:0 auto">✕</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">X Button Hover</div>
+        <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;color:#F0F0F5;margin:0 auto">✕</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Post Btn Active</div>
+        <div style="height:36px;background:linear-gradient(135deg,#E94560,#C73652);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;padding:0 20px;box-shadow:0 4px 16px rgba(233,69,96,0.35);margin:0 auto;width:fit-content">Post</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:16px;letter-spacing:0.08em;text-transform:uppercase">Post Btn Disabled</div>
+        <div style="height:36px;background:rgba(255,255,255,0.08);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:rgba(255,255,255,0.25);padding:0 20px;margin:0 auto;width:fit-content">Post</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-num">03 — COMPONENTS</div>
+  <div class="section-title">Input States</div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;margin-bottom:48px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:12px;letter-spacing:0.08em;text-transform:uppercase">Default (empty)</div>
+        <div style="height:48px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:0 16px;display:flex;align-items:center;font-size:14px;color:rgba(255,255,255,0.25)">Enter a name...</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:12px;letter-spacing:0.08em;text-transform:uppercase">Focus (active)</div>
+        <div style="height:48px;background:rgba(0,0,0,0.35);border:1.5px solid #E94560;border-radius:12px;padding:0 16px;display:flex;align-items:center;font-size:14px;color:#F0F0F5;box-shadow:0 0 0 4px rgba(233,69,96,0.15),0 0 20px rgba(233,69,96,0.08)">Jordan<span style="display:inline-block;width:2px;height:16px;background:#E94560;margin-left:2px"></span></div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#55556A;margin-bottom:12px;letter-spacing:0.08em;text-transform:uppercase">Filled (valid)</div>
+        <div style="height:48px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.2);border-radius:12px;padding:0 16px;display:flex;align-items:center;font-size:14px;color:#F0F0F5">Jordan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- IMPLEMENTATION PROMPT -->
+  <div class="section-num">04 — IMPLEMENTATION</div>
+  <div class="section-title">Vibe Coding Prompt</div>
+  <div class="section-desc">Copy this entire prompt into Cursor, Claude Code, or any AI coding assistant. It references this design document directly.</div>
+
+  <div class="prompt-box">
+    <div class="prompt-header">⚡ Implementation Prompt — Copy Everything Below</div>
+    <div class="prompt-body"><span class="prompt-comment">// VANISH — Complete UI Rebuild from Design Document
+// Replace every styled component in the app with the following specifications.
+// Do not keep any existing styles that contradict these. Full replacement.</span>
+
+<span class="prompt-highlight">STEP 1: INSTALL FONTS</span>
+Add to your HTML head or global CSS:
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+Set global defaults:
+  body { font-family: 'DM Sans', sans-serif; background: #0A0A14; color: #F0F0F5; }
+
+<span class="prompt-highlight">STEP 2: CSS VARIABLES</span>
+Add these to :root — use them everywhere, no raw hex values in components:
+  --crimson: #E94560;  --crimson-dark: #C73652;
+  --amber: #F5A623;    --success: #27AE60;   --danger: #E74C3C;
+  --bg-void: #0A0A14;  --bg-deep: #0F0F1E;   --bg-surface: #12121F;
+  --bg-card: #1A1A2E;
+  --text-1: #F0F0F5;   --text-2: #AAAACC;    --text-3: #8888AA;
+  --text-4: #55556A;
+  --border: rgba(255,255,255,0.08);
+  --border-bright: rgba(255,255,255,0.15);
+
+<span class="prompt-highlight">STEP 3: NAME ENTRY SCREEN</span>
+Background: position fixed, full viewport, overflow hidden.
+  background: radial-gradient(ellipse 70% 60% at 25% 40%, rgba(233,69,96,0.18) 0%, transparent 55%),
+              radial-gradient(ellipse 50% 70% at 80% 65%, rgba(120,50,200,0.12) 0%, transparent 55%),
+              #0A0A14;
+
+Animate blobs: add two absolutely positioned divs with border-radius 50%, 
+  blurred (filter: blur(80px)), animating position with @keyframes, opacity 0.3.
+
+Logo: font-family 'Bebas Neue', font-size clamp(48px, 8vw, 80px), color var(--crimson),
+  letter-spacing 0.2em, text-shadow: 0 0 80px rgba(233,69,96,0.5).
+
+Glass card wrapper:
+  width: min(420px, 90vw), margin: 36px auto 0,
+  background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+  border: 1px solid rgba(255,255,255,0.12), border-radius: 20px, padding: 36px,
+  box-shadow: 0 32px 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.08),
+  backdrop-filter: blur(20px).
+
+Label: font-size 13px, color var(--text-3), font-weight 500, margin-bottom 12px.
+
+Input: width 100%, height 52px, background rgba(0,0,0,0.35),
+  border: 1.5px solid rgba(255,255,255,0.1), border-radius 12px, padding 0 18px,
+  font-size 16px, color var(--text-1), outline none,
+  caret-color var(--crimson), transition all 0.25s ease.
+  :focus → border-color var(--crimson),
+           box-shadow: 0 0 0 4px rgba(233,69,96,0.15), 0 0 20px rgba(233,69,96,0.08).
+
+Button: width 100%, height 52px, border-radius 12px, border none, margin-top 14px,
+  font-family 'DM Sans', font-size 16px, font-weight 700, color white, cursor pointer,
+  transition all 0.2s cubic-bezier(0.4, 0, 0.2, 1).
+  ENABLED (input has value):
+    background: linear-gradient(135deg, #E94560, #C73652),
+    box-shadow: 0 8px 32px rgba(233,69,96,0.4), 0 2px 8px rgba(0,0,0,0.3).
+    :hover → background: linear-gradient(135deg, #F05070, #E94560),
+             box-shadow: 0 12px 40px rgba(233,69,96,0.5), transform: translateY(-2px).
+    :active → transform: translateY(0) scale(0.99), shadow reduced.
+  DISABLED (input empty):
+    background: rgba(255,255,255,0.05), color: rgba(255,255,255,0.2),
+    box-shadow: none, cursor: not-allowed.
+  pointer-events none when disabled.
+
+Footer: font-size 12px, color rgba(255,255,255,0.2), text-align center,
+  margin-top 20px. Text: "No account. No trace. No memory." — NOT all caps.
+
+<span class="prompt-highlight">STEP 4: COMPOSE MODAL — HEADER REBUILD</span>
+Modal container:
+  position fixed, top 50%, left 50%, transform translate(-50%, -50%),
+  width min(520px, 92vw), background #0F0F1E,
+  border: 1px solid rgba(255,255,255,0.1), border-radius 20px, overflow hidden,
+  box-shadow: 0 40px 100px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.05).
+  Animation: opacity 0→1 + scale 0.95→1, 250ms cubic-bezier(0.34, 1.56, 0.64, 1).
+
+Backdrop: position fixed, inset 0, background rgba(0,0,0,0.75),
+  backdrop-filter blur(8px), opacity 0→1 200ms ease.
+
+Modal header:
+  height 60px, display grid, grid-template-columns: 60px 1fr 60px,
+  align-items center, padding 0 12px,
+  border-bottom: 1px solid rgba(255,255,255,0.08).
+
+Close button (X):
+  width 36px, height 36px, border-radius 50%,
+  background rgba(255,255,255,0.06), border: 1px solid rgba(255,255,255,0.08),
+  display flex, align-items center, justify-content center,
+  font-size 16px, color var(--text-3), cursor pointer,
+  transition all 0.15s ease.
+  :hover → background rgba(255,255,255,0.12), color var(--text-1),
+            border-color rgba(255,255,255,0.2).
+  :active → background rgba(255,255,255,0.18), transform scale(0.95).
+
+"New Post" title: text-align center, font-size 16px, font-weight 700, color var(--text-1).
+  Use position absolute; left 50%; transform translateX(-50%)
+  so it stays centered regardless of button widths.
+
+Post submit button:
+  width 80px, height 36px, border-radius 20px, font-size 14px, font-weight 700,
+  color white, cursor pointer, margin-left auto,
+  transition all 0.2s ease.
+  ENABLED: background linear-gradient(135deg, #E94560, #C73652),
+           box-shadow 0 4px 16px rgba(233,69,96,0.35).
+           :hover → box-shadow 0 6px 20px rgba(233,69,96,0.45), translateY(-1px).
+  DISABLED: background rgba(255,255,255,0.08), color rgba(255,255,255,0.25),
+            box-shadow none, cursor not-allowed, pointer-events none.
+
+"Posting as" row:
+  display flex, align-items center, padding 12px 24px,
+  background rgba(255,255,255,0.02), border-bottom 1px solid rgba(255,255,255,0.06).
+  "Posting as" → font-size 13px, color var(--text-3).
+  [name] → font-size 13px, font-weight 700, color var(--text-1), margin: 0 8px.
+  "Change" → margin-left auto, font-size 12px, color var(--crimson),
+              padding 4px 10px, border-radius 6px,
+              background rgba(233,69,96,0.1), cursor pointer.
+              :hover → background rgba(233,69,96,0.18).
+
+Modal body: padding 0 24px.
+
+Form section pattern (EVERY field):
+  padding-top 20px.
+  Label: font-size 11px, font-weight 700, letter-spacing 0.1em,
+         text-transform uppercase, color var(--text-3), margin-bottom 10px.
+         ALWAYS 10px between label and input. No exceptions.
+  Input/Textarea: background rgba(255,255,255,0.05), border 1.5px solid rgba(255,255,255,0.1),
+                  border-radius 12px, font-size 14-15px, color var(--text-1).
+                  :focus → border-color var(--crimson),
+                           box-shadow 0 0 0 3px rgba(233,69,96,0.15), outline none.
+  Section separator: border-top 1px solid rgba(255,255,255,0.06), margin-top 4px.
+
+Flair + Location row: display grid, grid-template-columns 1fr 1fr, gap 12px.
+  Each button: height 44px, background rgba(255,255,255,0.04),
+               border 1.5px solid rgba(255,255,255,0.08), border-radius 12px,
+               padding 0 16px, font-size 13px, color var(--text-2).
+               :hover → background rgba(255,255,255,0.08), border-color rgba(255,255,255,0.15).
+
+48hr footer bar: padding 14px 24px, background rgba(233,69,96,0.07),
+  border-top 1px solid rgba(233,69,96,0.2), font-size 13px, color var(--crimson),
+  font-weight 500, display flex, align-items center, gap 10px.
+
+<span class="prompt-highlight">STEP 5: GLOBAL MICRO-INTERACTIONS</span>
+Add to global CSS:
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  button, [role="button"] { cursor: pointer; user-select: none; }
+  input, textarea { outline: none; caret-color: var(--crimson); }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+<span class="prompt-highlight">VERIFICATION CHECKLIST (test every item):</span>
+[ ] Name entry button is CRIMSON gradient, not grey, when name is entered
+[ ] Name entry button is disabled/grey when input is empty
+[ ] Input shows red glow on focus everywhere in the app
+[ ] Compose X button is a circle with hover state — not a plain character
+[ ] Compose "New Post" is perfectly centered in header bar
+[ ] Compose Post button is crimson + 80px+ wide when title filled, grey when empty
+[ ] Posting as: [name] has 8px gap on both sides of name before "Change"
+[ ] All form labels have exactly 10px gap to their input below
+[ ] Modal has blurred dark backdrop covering entire page
+[ ] Post detail uses same 3-column grid as feed (not a separate narrow layout)
+[ ] All cards have 16px+ padding (never 4px or 8px card padding)
+[ ] "No account. No trace. No memory." is NOT all-caps</div>
+  </div>
+</div>
+
+<footer>
+  <span>VANISH</span>
+  <div>Design System v2.0 &nbsp;·&nbsp; March 2026 &nbsp;·&nbsp; Confidential</div>
+  <div>say it. 48 hours. gone.</div>
+</footer>
+
+</body>
+</html>
