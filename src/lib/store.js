@@ -4,10 +4,25 @@ import { generateId } from './utils';
 function _seedStore(store) {
     store.posts = [];
     store.comments = [];
+    
+    // Deterministic PRNG to ensure Vercel cold starts produce exactly the same IDs and data
+    let seed = 1337;
+    const random = () => {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    
+    const deterministicId = () => {
+        return Math.floor(random() * Number.MAX_SAFE_INTEGER).toString(36) + 
+               Math.floor(random() * Number.MAX_SAFE_INTEGER).toString(36).substring(0, 4);
+    };
+
     const now = Date.now();
     const WEEK = 7 * 24 * 3600000;
-    const ri = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const ri = (min, max) => Math.floor(random() * (max - min + 1)) + min;
+    const pick = arr => arr[Math.floor(random() * arr.length)];
     const names = ['ShadowPetal', 'NightMoth', 'VoidWalker', 'LostEcho', 'QuantumDust', 'MidnightInk', 'NeonRuin', 'FrostByte', 'HollowKnight', 'LunarTide', 'NullPointer', 'CyberGhost', 'EchoVibe', 'SolarFlare'];
 
     const templates = [
@@ -37,9 +52,11 @@ function _seedStore(store) {
 
     for (let i = 0; i < 250; i++) {
         const item = pick(templates);
-        const createdAt = new Date(now - ri(1, 23) * 3600000).toISOString();
+        // We use a fixed offset rather than fully random time so the timeline looks similar relative to 'now'
+        const timeOffset = ri(1, 23) * 3600000;
+        const createdAt = new Date(now - timeOffset).toISOString();
         const post = {
-            id: generateId(),
+            id: deterministicId(),
             title: `${item.t} #${i+1}`,
             body: null,
             author_name: pick(names),
@@ -57,9 +74,9 @@ function _seedStore(store) {
         const numComments = ri(0, 15);
         for (let j = 0; j < numComments; j++) {
             const comment = {
-                id: generateId(),
+                id: deterministicId(),
                 post_id: post.id,
-                body: pick(item.ms) + (Math.random() > 0.5 ? ' ' + pick(['Truly.', 'I agree.', 'Wow.', 'Crazy.']) : ''),
+                body: pick(item.ms) + (random() > 0.5 ? ' ' + pick(['Truly.', 'I agree.', 'Wow.', 'Crazy.']) : ''),
                 author_name: pick(names),
                 upvotes: ri(5, 50),
                 downvotes: ri(0, 5),
