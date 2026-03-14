@@ -1,42 +1,46 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import PostCard from '@/components/PostCard';
+import TabBar from '@/components/TabBar';
 import BottomNav from '@/components/BottomNav';
 import ComposeSheet from '@/components/ComposeSheet';
 import DesktopSidebar from '@/components/DesktopSidebar';
 import TrendingSidebar from '@/components/TrendingSidebar';
+import Toast from '@/components/Toast';
 import { useSession } from '@/hooks/useSession';
 
 export default function DyingPage() {
     const router = useRouter();
-    const { name, ready, setName, getVote, setVote, hasFlagged, setFlagged, getHeaders } = useSession();
+    const { name, ready, getVote, setVote, hasFlagged, setFlagged, getHeaders } = useSession();
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [composeOpen, setComposeOpen] = useState(false);
+    const [toast, setToast] = useState(null);
 
     useEffect(() => {
         if (ready && !name) router.replace('/');
     }, [ready, name, router]);
 
-    useEffect(() => {
-        const fetchDying = async () => {
-            setLoading(true);
-            try {
-                const res = await fetch('/api/posts/dying');
-                const data = await res.json();
-                setPosts(data.posts || []);
-            } catch { }
-            setLoading(false);
-        };
-        fetchDying();
-        const interval = setInterval(fetchDying, 30000);
-        return () => clearInterval(interval);
+    const fetchDying = useCallback(async () => {
+        setLoading(true);
+        try {
+            const res = await fetch('/api/posts/dying');
+            const data = await res.json();
+            setPosts(data.posts || []);
+        } catch { }
+        setLoading(false);
     }, []);
 
     useEffect(() => {
+        fetchDying();
+        const interval = setInterval(fetchDying, 30000);
+        return () => clearInterval(interval);
+    }, [fetchDying]);
+
+    useEffect(() => {
         const handler = (e) => {
-            setPosts(prev => prev.filter(p => p.id !== e.detail.postId && p.expires_at !== e.detail.expiresAt));
+            setPosts(prev => prev.filter(p => p.id !== e.detail.postId));
         };
         window.addEventListener('post-expired', handler);
         return () => window.removeEventListener('post-expired', handler);
@@ -84,12 +88,26 @@ export default function DyingPage() {
         } catch { }
     };
 
-    const handleCompose = async ({ body, hashtags, flair, location }) => {
+    const handleCompose = async ({ title, body, hashtags, flair, location }) => {
         try {
-            const res = await fetch('/api/posts', { method: 'POST', headers: getHeaders(), body: JSON.stringify({ body, author_name: name, hashtags, flair, location }) });
+            const res = await fetch('/api/posts', {
+                method: 'POST',
+                headers: getHeaders(),
+                body: JSON.stringify({ title, body, author_name: name, hashtags, flair, location })
+            });
             const data = await res.json();
-            if (data.post) setComposeOpen(false);
+            if (data.post) {
+                setComposeOpen(false);
+                setToast('Posted. It vanishes in 7 days.');
+                setTimeout(() => setToast(null), 3000);
+            }
         } catch { }
+    };
+
+    const handleTabChange = (tab) => {
+        if (tab === 'all') { router.push('/feed'); return; }
+        if (tab === 'latest') { router.push('/latest'); return; }
+        // 'dying' stays here
     };
 
     if (!ready || !name) {
@@ -97,38 +115,51 @@ export default function DyingPage() {
     }
 
     return (
-        <div className="min-h-screen bg-deep-navy">
-            <div className="max-w-[1200px] mx-auto lg:grid lg:grid-cols-[240px_1fr_300px]">
+        <div style={{ minHeight: '100vh', background: 'var(--bg-void)', overflowX: 'hidden' }}>
+            {toast && <Toast message={toast} />}
+
+            <div className="max-w-[1440px] mx-auto lg:grid" style={{ gridTemplateColumns: '220px 1fr 340px' }}>
                 <DesktopSidebar onCompose={() => setComposeOpen(true)} />
 
-                <div className="pb-[76px] lg:pb-0 lg:border-x lg:border-divider min-h-screen">
-                    <header className="sticky top-0 z-30 bg-deep-navy/95 backdrop-blur-sm border-b border-divider">
-                        <div className="max-w-[640px] mx-auto px-4 py-4">
-                            <div className="flex items-center gap-3 mb-1">
-                                <button onClick={() => router.push('/feed')} className="text-muted hover:text-ghost transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-                                </button>
-                                <h1 className="text-lg font-bold text-[#F5A623]">⏳ DYING SOON</h1>
-                            </div>
-                            <p className="text-xs text-muted ml-[56px]">These confessions are running out of time</p>
+                <div className="pb-[76px] lg:pb-0 min-h-screen border-divider lg:border-x">
+                    <header className="sticky top-0 z-30 lg:border-b-0" style={{ background: 'rgba(10,10,20,0.97)', borderBottom: '1px solid var(--border)', backdropFilter: 'blur(12px)' }}>
+                        <div className="max-w-[640px] mx-auto px-4 py-3 flex items-center justify-between lg:hidden">
+                            <h1 className="font-bebas" style={{ fontSize: 24, letterSpacing: '0.15em', color: '#E94560', textShadow: '0 0 20px rgba(233,69,96,0.3)' }}>VANISH</h1>
+                        </div>
+                        <div className="max-w-[640px] mx-auto px-4 pb-3">
+                            <TabBar activeTab="dying" onTabChange={handleTabChange} />
                         </div>
                     </header>
 
-                    <main className="max-w-[640px] mx-auto px-4 py-4 space-y-3">
-                        {loading ? (
+                    <main className="content-inner py-4 space-y-3">
+                        {loading && posts.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-20">
                                 <div className="w-8 h-8 border-2 border-[#F5A623] border-t-transparent rounded-full animate-spin mb-4" />
                                 <p className="text-sm text-muted">Finding dying confessions...</p>
                             </div>
                         ) : posts.length === 0 ? (
                             <div className="flex flex-col items-center justify-center py-20 text-center">
-                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6B6B80" strokeWidth="1.5" className="mb-6"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                                <p className="text-muted text-sm">Nothing dying yet. Everything still has time.</p>
+                                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#4A4A5A" strokeWidth="1" className="mb-6 opacity-60"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+                                <p className="text-ghost text-xl font-medium mb-2">Nothing fading yet.</p>
+                                <p className="text-muted text-sm">Everything still has time. Check back soon.</p>
                             </div>
                         ) : (
-                            posts.map(post => (
-                                <PostCard key={post.id} post={post} currentVote={getVote(post.id)} onVote={handleVote} onClick={(id) => router.push(`/post/${id}`)} onHashtagClick={(tag) => router.push(`/search?q=${encodeURIComponent(tag)}`)} onFlag={handleFlag} isFlagged={hasFlagged(post.id)} largeDying />
-                            ))
+                            <>
+                                {posts.map(post => (
+                                    <PostCard
+                                        key={post.id}
+                                        post={post}
+                                        currentVote={getVote(post.id)}
+                                        onVote={handleVote}
+                                        onClick={(id) => router.push(`/post/${id}`)}
+                                        onHashtagClick={(tag) => router.push(`/search?q=${encodeURIComponent(tag)}`)}
+                                        onFlag={handleFlag}
+                                        isFlagged={hasFlagged(post.id)}
+                                        largeDying
+                                    />
+                                ))}
+                                <p className="text-center text-sm text-muted py-4">These confessions are running out of time.</p>
+                            </>
                         )}
                     </main>
                 </div>

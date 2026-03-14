@@ -35,6 +35,8 @@ export default function FeedPage() {
             let url = '/api/posts?page=' + pageNum;
             if (activeTab === 'dying') {
                 url = '/api/posts/dying';
+            } else if (activeTab === 'latest') {
+                url = '/api/posts?sort=latest&page=' + pageNum;
             }
             const res = await fetch(url);
             const data = await res.json();
@@ -85,7 +87,7 @@ export default function FeedPage() {
     // Infinite scroll
     useEffect(() => {
         const handleScroll = () => {
-            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500 && !loading && hasMore && activeTab === 'all') {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500 && !loading && hasMore && (activeTab === 'all' || activeTab === 'latest')) {
                 const nextPage = page + 1;
                 setPage(nextPage);
                 fetchPosts(nextPage, true);
@@ -174,6 +176,7 @@ export default function FeedPage() {
 
     const handleTabChange = (tab) => {
         if (tab === 'dying') { router.push('/dying'); return; }
+        if (tab === 'latest') { router.push('/latest'); return; }
         setActiveTab(tab);
     };
 
@@ -188,7 +191,9 @@ export default function FeedPage() {
             {isFiltered ? (
                 <>
                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#6B6B80" strokeWidth="1.5" className="mb-6"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
-                    <p className="text-muted text-sm">Nothing dying yet. Everything still has time.</p>
+                    <p className="text-muted text-sm">
+                        {activeTab === 'latest' ? 'No posts yet. Be the first!' : 'Nothing dying yet. Everything still has time.'}
+                    </p>
                 </>
             ) : (
                 <>

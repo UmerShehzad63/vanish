@@ -50,14 +50,15 @@ function _seedStore(store) {
         { c: 'random', t: 'I spent my entire rent money on a life-sized cut-out of Danny DeVito. No regrets.', h: ['wild', 'funny'], ms: ['Essential purchase.', 'Worth it.', 'Priority management 100.'] },
     ];
 
-    for (let i = 0; i < 250; i++) {
-        const item = pick(templates);
-        // We use a fixed offset rather than fully random time so the timeline looks similar relative to 'now'
-        const timeOffset = ri(1, 23) * 3600000;
+    // One unique post per template — no duplicates
+    for (let i = 0; i < templates.length; i++) {
+        const item = templates[i];
+        // Spread posts across the last 48 hours so the "latest" feed looks varied
+        const timeOffset = ri(1, 47) * 3600000 + ri(0, 59) * 60000;
         const createdAt = new Date(now - timeOffset).toISOString();
         const post = {
             id: deterministicId(),
-            title: `${item.t} #${i+1}`,
+            title: item.t,
             body: null,
             author_name: pick(names),
             hashtags: item.h,
@@ -204,6 +205,11 @@ export function getDyingPosts() {
             return remaining > 0 && remaining < 24 * 3600000;
         })
         .sort((a, b) => new Date(a.expires_at).getTime() - new Date(b.expires_at).getTime());
+}
+
+export function getLatestPosts(page = 0, limit = 16) {
+    const posts = getAllPosts().slice().sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    return posts.slice(page * limit, (page + 1) * limit);
 }
 
 export function getPostById(id) {

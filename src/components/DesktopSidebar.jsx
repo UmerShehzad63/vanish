@@ -8,6 +8,7 @@ export default function DesktopSidebar({ onCompose }) {
     const navItems = [
         { icon: '🏠', label: 'Home', path: '/feed' },
         { icon: '🔍', label: 'Search', path: '/search' },
+        { icon: '🆕', label: 'Latest', path: '/latest' },
         { icon: '⏳', label: 'Dying Soon', path: '/dying' },
     ];
 

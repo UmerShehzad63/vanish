@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getScoredPosts, getRandomRecentPosts, createPost, searchPosts, checkRateLimit } from '@/lib/store';
+import { getScoredPosts, getRandomRecentPosts, getLatestPosts, createPost, searchPosts, checkRateLimit } from '@/lib/store';
 import { FLAIRS } from '@/lib/utils';
 
 export async function GET(request) {
@@ -18,6 +18,11 @@ export async function GET(request) {
         const excludeIds = excludeRaw ? excludeRaw.split(',') : [];
         const posts = getRandomRecentPosts(4, excludeIds);
         return NextResponse.json({ posts });
+    }
+
+    if (sort === 'latest') {
+        const posts = getLatestPosts(page, 16);
+        return NextResponse.json({ posts, page, hasMore: posts.length === 16 });
     }
 
     const topPosts = getScoredPosts(page, 16);

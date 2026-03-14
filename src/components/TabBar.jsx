@@ -3,6 +3,7 @@
 export default function TabBar({ activeTab, onTabChange }) {
     const tabs = [
         { id: 'all', label: 'All' },
+        { id: 'latest', label: '🆕 Latest' },
         { id: 'dying', label: '⏳ Dying Soon' },
     ];
 

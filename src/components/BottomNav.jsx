@@ -7,7 +7,9 @@ export default function BottomNav({ onCompose }) {
 
     const navItems = [
         { href: '/feed', label: 'Home', icon: '🏠' },
+        { href: '/latest', label: 'Latest', icon: '🆕' },
         { action: 'compose', label: 'Post', isCompose: true, icon: '＋' },
+        { href: '/search', label: 'Search', icon: '🔍' },
         { href: '/dying', label: 'Dying', icon: '⏳' },
     ];
 
